@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Maya Ortiz",
+      "email": "maya@example.com",
+      "passwordHash": "36b7a1252fbe35f1034caf2a6a0a3dbc:57d896b3d5bcfb4e3e97703b42e2352e3470f4506d90252c15ccae2916efbc3d3ce0284ad4574cdfa4f66eeda35aabdebc3b1d0ab85b54573b7e40e846286bb5"
+    },
+    {
+      "id": 2,
+      "name": "Ben Sato",
+      "email": "ben@example.com",
+      "passwordHash": "8ae7b2c5c64a931f3d4e4e18ff3011a6:28733b187c5d54505faa4c4f13b077d0494103b55a982b0a5925e0c4b591c4251505b257897fd5bbaf8c4aaab1971469f4dc6d06ddc7f4939ef413750e335c18"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-201",
+      "userId": 1,
+      "client": "Harbor Cafe",
+      "due": "2026-11-20",
+      "amount": 420,
+      "status": "Paid"
+    },
+    {
+      "id": "INV-204",
+      "userId": 1,
+      "client": "Northside Yoga",
+      "due": "2026-12-04",
+      "amount": 1150.5,
+      "status": "Overdue"
+    },
+    {
+      "id": "INV-207",
+      "userId": 1,
+      "client": "Pine Street Books",
+      "due": "2027-01-08",
+      "amount": 275,
+      "status": "Sent"
+    },
+    {
+      "id": "INV-202",
+      "userId": 2,
+      "client": "Delta Cycles",
+      "due": "2026-11-28",
+      "amount": 980,
+      "status": "Paid"
+    },
+    {
+      "id": "INV-205",
+      "userId": 2,
+      "client": "Fern & Field",
+      "due": "2027-01-15",
+      "amount": 640.25,
+      "status": "Sent"
+    }
+  ]
+}

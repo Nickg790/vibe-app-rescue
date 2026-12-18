@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Desk</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f4f5f2; color: #1f2a24; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+    h1 { margin: 0 0 24px; font-size: 24px; }
+    form { display: grid; gap: 16px; max-width: 320px; }
+    label { display: grid; gap: 4px; font-weight: 600; }
+    input, button { padding: 10px 12px; border: 1px solid #7c8a82; border-radius: 6px; font: inherit; }
+    button { background: #fff; color: inherit; cursor: pointer; }
+    .primary { border-color: #1d5c42; background: #1d5c42; color: #fff; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .bar p { flex: 1; margin: 0; }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #dde2dd; text-align: left; white-space: nowrap; }
+    th:nth-child(4), td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
+    .error { min-height: 24px; margin: 0; color: #a3271b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Invoice Desk</h1>
+
+    <section id="login">
+      <form id="login-form">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Log in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="invoices" hidden>
+      <div class="bar">
+        <p id="welcome"></p>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="logout" type="button">Log out</button>
+      </div>
+      <p id="loading" role="status" hidden>Loading invoices…</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Invoice</th><th>Client</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="invoice-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

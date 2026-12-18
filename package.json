@@ -1,0 +1,11 @@
+{
+  "name": "vibe-app-rescue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small invoice app with three planted login bugs, and the fixes.",
+  "type": "module",
+  "scripts": {
+    "demo": "node app/server.js fixtures/demo-data.json",
+    "test": "node --test"
+  }
+}
