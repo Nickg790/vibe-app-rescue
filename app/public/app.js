@@ -6,39 +6,69 @@ byId("logout").addEventListener("click", logOut);
 start();
 
 async function start() {
-  const response = await fetch("/api/me");
-  if (!response.ok) return showLogin();
-  showInvoices(await response.json());
+  try {
+    showInvoices(await callApi("/api/me"));
+  } catch (error) {
+    return showLogin(error.status === 401 ? "" : explain(error));
+  }
   await loadInvoices();
 }
 
 async function logIn(event) {
   event.preventDefault();
-  const response = await fetch("/api/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: byId("email").value, password: byId("password").value }),
-  });
-  const result = await response.json();
-  if (!response.ok) {
-    byId("login-error").textContent = result.error;
+  const login = { email: byId("email").value, password: byId("password").value };
+  try {
+    const user = await callApi("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(login),
+    });
+    showInvoices(user);
+  } catch (error) {
+    byId("login-error").textContent = explain(error);
     return;
   }
-  showInvoices(result);
   await loadInvoices();
 }
 
 async function logOut() {
-  await fetch("/api/logout", { method: "POST" });
-  showLogin();
+  try {
+    await callApi("/api/logout", { method: "POST" });
+    showLogin();
+  } catch (error) {
+    showError(explain(error));
+  }
 }
 
 async function loadInvoices() {
   byId("loading").hidden = false;
-  const response = await fetch("/api/invoices");
-  const invoices = await response.json();
-  byId("invoice-rows").replaceChildren(...invoices.map(invoiceRow));
-  byId("loading").hidden = true;
+  showError("");
+  try {
+    const invoices = await callApi("/api/invoices");
+    byId("invoice-rows").replaceChildren(...invoices.map(invoiceRow));
+  } catch (error) {
+    if (error.status === 401) return showLogin("Your session ended. Please log in again.");
+    showError(explain(error));
+  } finally {
+    byId("loading").hidden = true;
+  }
+}
+
+/** Returns the JSON answer. Throws if the server refuses, fails or takes over 10 seconds. */
+async function callApi(path, options) {
+  const response = await fetch(path, { ...options, signal: AbortSignal.timeout(10_000) });
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error), { status: response.status });
+  return result;
+}
+
+function explain(error) {
+  return error.status ? error.message : "Can't reach the server. Please try again in a moment.";
+}
+
+function showError(message) {
+  byId("error").textContent = message;
+  byId("error").hidden = !message;
 }
 
 function showLogin(message = "") {
