@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
-import { checkPassword } from "./auth.js";
+import { checkPassword, endSession, findSessionUser, startSession } from "./auth.js";
 
 const PAGES = {
   "GET /": ["index.html", "text/html"],
@@ -35,12 +35,25 @@ async function handle(request, response, users, loadInvoices) {
     const { email, password } = await readJson(request);
     const user = checkPassword(users, email, password);
     if (!user) return sendJson(response, 401, { error: "Wrong email or password." });
+    startSession(response, user);
     return sendJson(response, 200, { id: user.id, name: user.name });
   }
 
+  if (route === "GET /api/me") {
+    const user = findSessionUser(request, users);
+    if (!user) return sendJson(response, 401, { error: "Please log in." });
+    return sendJson(response, 200, { id: user.id, name: user.name });
+  }
+
+  if (route === "POST /api/logout") {
+    endSession(request, response);
+    return sendJson(response, 200, {});
+  }
+
   if (route === "GET /api/invoices") {
-    const userId = Number(url.searchParams.get("userId"));
-    return sendJson(response, 200, await loadInvoices(userId));
+    const user = findSessionUser(request, users);
+    if (!user) return sendJson(response, 401, { error: "Please log in." });
+    return sendJson(response, 200, await loadInvoices(user.id));
   }
 
   sendJson(response, 404, { error: "Not found." });
