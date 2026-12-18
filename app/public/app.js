@@ -5,6 +5,14 @@ let currentUser = null;
 byId("login-form").addEventListener("submit", logIn);
 byId("refresh").addEventListener("click", loadInvoices);
 byId("logout").addEventListener("click", logOut);
+start();
+
+async function start() {
+  const response = await fetch("/api/me");
+  if (!response.ok) return showLogin();
+  showInvoices(await response.json());
+  await loadInvoices();
+}
 
 async function logIn(event) {
   event.preventDefault();
@@ -22,7 +30,8 @@ async function logIn(event) {
   await loadInvoices();
 }
 
-function logOut() {
+async function logOut() {
+  await fetch("/api/logout", { method: "POST" });
   showLogin();
 }
 
