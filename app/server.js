@@ -51,8 +51,9 @@ async function handle(request, response, users, loadInvoices) {
   }
 
   if (route === "GET /api/invoices") {
-    const userId = Number(url.searchParams.get("userId"));
-    return sendJson(response, 200, await loadInvoices(userId));
+    const user = findSessionUser(request, users);
+    if (!user) return sendJson(response, 401, { error: "Please log in." });
+    return sendJson(response, 200, await loadInvoices(user.id));
   }
 
   sendJson(response, 404, { error: "Not found." });

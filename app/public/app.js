@@ -1,7 +1,5 @@
 const byId = (id) => document.getElementById(id);
 
-let currentUser = null;
-
 byId("login-form").addEventListener("submit", logIn);
 byId("refresh").addEventListener("click", loadInvoices);
 byId("logout").addEventListener("click", logOut);
@@ -36,16 +34,14 @@ async function logOut() {
 }
 
 async function loadInvoices() {
-  if (!currentUser) return showLogin();
   byId("loading").hidden = false;
-  const response = await fetch(`/api/invoices?userId=${currentUser.id}`);
+  const response = await fetch("/api/invoices");
   const invoices = await response.json();
   byId("invoice-rows").replaceChildren(...invoices.map(invoiceRow));
   byId("loading").hidden = true;
 }
 
 function showLogin(message = "") {
-  currentUser = null;
   byId("login-error").textContent = message;
   byId("invoice-rows").replaceChildren();
   byId("invoices").hidden = true;
@@ -53,7 +49,6 @@ function showLogin(message = "") {
 }
 
 function showInvoices(user) {
-  currentUser = user;
   byId("password").value = "";
   byId("welcome").textContent = `Logged in as ${user.name}`;
   byId("login").hidden = true;
